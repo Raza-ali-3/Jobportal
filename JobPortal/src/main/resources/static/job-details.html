@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Details</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="jobDetail" style="padding:40px;"></div>
+
+<script src="js/api.js"></script>
+<script>
+const params = new URLSearchParams(window.location.search);
+const jobId = params.get("id");
+
+fetch("http://localhost:8084/jobs/" + jobId)
+.then(res => res.json())
+.then(job => {
+    document.getElementById("jobDetail").innerHTML = `
+        <h2>${job.jobTitle}</h2>
+        <p><b>Location:</b> ${job.location}</p>
+        <p><b>Salary:</b> ${job.salary}</p>
+        <p>${job.description || ""}</p>
+        <button>Apply</button>
+    `;
+});
+</script>
+
+</body>
+</html>

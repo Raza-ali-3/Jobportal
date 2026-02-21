@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Browse Jobs</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav>
+    <h2>Browse Jobs</h2>
+    <a href="index.html">Home</a>
+</nav>
+
+<div style="text-align:center; padding:20px;">
+    <input type="text" id="searchInput" placeholder="Search by title">
+    <button onclick="searchJobs()">Search</button>
+</div>
+
+<div id="jobsContainer" class="job-grid"></div>
+
+<script src="js/api.js"></script>
+<script src="js/jobs.js"></script>
+<script>
+function searchJobs(){
+    const keyword = document.getElementById("searchInput").value.toLowerCase();
+
+    fetchJobs().then(data => {
+        const filtered = data.filter(job =>
+            job.jobTitle.toLowerCase().includes(keyword)
+        );
+        displayJobs(filtered);
+    });
+}
+</script>
+
+</body>
+</html>
